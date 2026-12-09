@@ -28,7 +28,7 @@ Retained diagnostic: HTTP 400, `provider_rejected:meta:rejected:1:subcode:220705
 
 Delivery history records media-upload-started events for all 15 attachments but does not identify provider-side progress or the affected attachment. A subsequent publication retrieved those same six assets and at least three additional assets with HTTP 200 from the same endpoint; its worker completed without a recorded failure in the inspected window. This does not independently establish successful publication to that destination.
 
-The logs are consistent with sequential carousel construction but do not establish the precise failing operation or item, or provider ingestion success for the six fetched images. The seventh image is a hypothesis, not a finding. The raw Meta response was not retained. A manual reschedule with unchanged content is planned; outcome pending.
+The logs are consistent with sequential carousel construction but do not establish the precise failing operation or item, or provider ingestion success for the six fetched images. The seventh image is a hypothesis, not a finding. The raw Meta response was not retained. The operator subsequently reported that a retried publication was initialised and succeeded on 9 December 2026. Exact retry revision, attachment identity, delivery receipt and provider operation sequence have not yet been independently verified. If the retry preserved all content and media, this supports intermittent retrieval or processing rather than inherently invalid content; it does not prove the underlying cause or that automatic retry of this provider response is safe.
 
 ## Related evidence
 
@@ -53,7 +53,7 @@ Do not expose raw provider bodies, credentials, signed URLs or private media thr
 
 ## Reproduction and limitations
 
-Observed once so far. Diagnostic deficiency is the initial contribution target; the underlying cause, reproducibility and recovery policy remain open. The deployment-specific scoped media-read extension has not been ruled out as a contributor. No source fix or production change is claimed.
+One failed attempt observed in production, followed by an operator-reported successful retry. Diagnostic deficiency is the initial contribution target; the underlying cause, reproducibility and recovery policy remain open. Prioritise actionable media-specific classification and stage/item context, and safe operator-initiated recovery; do not infer automatic retry eligibility from the successful manual retry. The deployment-specific scoped media-read extension has not been ruled out as a contributor. No source fix or production change is claimed.
 
 ## AI assistance disclosure
 
